@@ -1,0 +1,358 @@
+/* RESET & VARIABLES */
+:root {
+  /* Color Palette - Luxury Heritage */
+  --royal-umber: #1A120B;
+  --royal-umber-gradient: linear-gradient(135deg, #251a10 0%, #1A120B 100%);
+  --antique-gold: #D4AF37;
+  --antique-gold-dim: rgba(212, 175, 55, 0.3);
+  --warm-cream: #FAEBD7;
+  --warm-cream-dim: rgba(250, 235, 215, 0.7);
+  --warm-cream-faint: rgba(250, 235, 215, 0.4);
+  
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+/* Accessibility Helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--royal-umber);
+  color: var(--warm-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  /* Use safe area insets for notched phones */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden; /* Force fixed viewport as requested */
+}
+
+/* APP CONTAINER / HERO */
+.hero-container {
+  height: 100vh; /* Fallback */
+  height: 100dvh; /* Dynamic viewport height for mobile */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: var(--royal-umber);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  z-index: 0;
+  filter: sepia(0.2) contrast(1.1);
+  will-change: transform; /* Hint for performance */
+}
+
+.texture-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.hero-content {
+  z-index: 10;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Center vertically */
+  /* Fluid gap that shrinks on smaller heights */
+  gap: clamp(0.5rem, 2.5vh, 1.25rem);
+  flex: 1; /* Allow content to fill space */
+}
+
+/* BRAND INFO */
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.brand-logo {
+  max-width: clamp(90px, 15vh, 120px); /* Responsive logo sizing */
+  height: auto;
+  margin-bottom: 0.25rem;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.brand-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 2vw, 1rem); /* Fluid font */
+  letter-spacing: 0.3em;
+  color: var(--antique-gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  /* Massive responsive range: 2.5rem on tiny phones, 4.5rem on desktop */
+  font-size: clamp(2.5rem, 8vw, 4.5rem); 
+  font-weight: 500;
+  line-height: 1;
+  color: var(--warm-cream);
+  margin-bottom: 0.5rem;
+}
+
+.brand-description {
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-style: italic;
+  color: var(--warm-cream-dim);
+  line-height: 1.4;
+  max-width: 800px;
+  margin-bottom: 0.5rem;
+  padding: 0 1rem;
+}
+
+/* SIGNUP FORM */
+.signup-form {
+  width: 100%;
+  max-width: 400px; /* Increased slightly for better breathability */
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.email-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--antique-gold-dim);
+  color: var(--warm-cream);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* Better for mobile inputs to prevent zoom */
+  padding: 0.5rem 0;
+  text-align: center;
+  transition: border-color 0.3s ease;
+  border-radius: 0; /* Reset */
+}
+
+.email-input:focus {
+  outline: none;
+  border-bottom: 1px solid var(--antique-gold);
+}
+
+.email-input::placeholder {
+  color: var(--warm-cream-dim);
+  font-style: italic;
+  font-family: var(--font-serif);
+  opacity: 0.5;
+}
+
+.submit-btn {
+  background: transparent;
+  border: 1px solid var(--antique-gold);
+  color: var(--antique-gold);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem; /* Accessible text size */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover, .submit-btn:focus-visible {
+  background: var(--antique-gold);
+  color: var(--royal-umber);
+  outline: 2px solid var(--warm-cream);
+  outline-offset: 2px;
+}
+
+.form-disclaimer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--warm-cream-faint);
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* LAUNCH BADGE */
+.launch-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--antique-gold);
+  background: var(--royal-umber-gradient);
+  padding: 0.75rem 2.5rem; /* Larger touch target */
+  border-radius: 99px;
+  margin: 0.75rem 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: all 0.4s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.launch-badge:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+  border-color: var(--warm-cream);
+}
+
+.launch-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.5s;
+}
+
+.launch-badge:hover::after {
+  left: 100%;
+}
+
+.launch-text {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+  transition: color 0.3s ease;
+}
+
+.launch-badge:hover .launch-text {
+  color: var(--warm-cream);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* SOCIAL ICONS */
+.social-icons-container {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0.6;
+}
+
+.icon-link {
+  color: var(--antique-gold);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px; /* Increase hit area for touch */
+}
+
+.icon-link:hover, .icon-link:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.icon-svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* BRAND INFO UPDATE - HERITAGE LINE */
+.brand-heritage-line {
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-style: italic;
+  color: var(--antique-gold);
+  margin-top: 0.5rem;
+  opacity: 0.9;
+  max-width: 700px;
+  padding: 0 1rem;  
+}
+
+.form-prompt {
+  font-family: var(--font-serif);
+  color: var(--warm-cream);
+  margin-bottom: 0.75rem;
+  font-size: clamp(0.9rem, 2vw, 1rem); /* Scalable */
+  font-style: italic;
+  padding: 0 1rem;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  /* Using shorthand properly */
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; opacity: 0; }
+.delay-2 { animation-delay: 0.4s; opacity: 0; }
+.delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+/* MEDIA QUERIES FOR ULTRA-SMALL SCREENS (<480px, <700px height) */
+@media screen and (max-height: 700px) {
+  .hero-content {
+    gap: 0.5rem; /* Max compression */
+  }
+  .brand-logo { 
+    max-width: 80px; 
+  }
+  .brand-name {
+    font-size: 2.5rem;
+  }
+  .brand-description {
+    line-height: 1.2;
+    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden; /* Prevent spillover */
+  }
+  .launch-badge {
+    padding: 0.4rem 1.5rem;
+    margin: 0.4rem 0;
+  }
+  .social-icons-container {
+    margin-top: 0.5rem;
+  }
+}
